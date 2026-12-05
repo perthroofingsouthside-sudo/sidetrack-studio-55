@@ -51,7 +51,7 @@ export default function DuetStudio({ battle, cover, onRecordingComplete, onBack 
     } catch {
       toast.error("Failed to load cover audio");
     }
-  }, [cover?.id, battle?.id]);
+  }, [cover?.id, battle?.id, stopRecording]);
 
   const stopAll = () => {
     if (streamRef.current) {
