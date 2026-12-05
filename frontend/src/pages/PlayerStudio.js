@@ -28,14 +28,16 @@ export default function PlayerStudio({ song, onRecord, onSongSelect }) {
   const lyricsScrollRef = useRef(null);
 
   useEffect(() => {
+    const audios = audioRefs.current;
     if (song?.id) {
+    
       fetchLyrics();
       checkExistingStems();
     }
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
-      if (pollRef.current) clearInterval(pollRef.current);
-      Object.values(audioRefs.current).forEach((a) => { if (a) { a.pause(); a.src = ""; } });
+    if (pollRef.current) clearInterval(pollRef.current);
+    Object.values(audios).forEach((a) => { if (a) { a.pause(); a.src = ""; } });
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [song?.id]);
