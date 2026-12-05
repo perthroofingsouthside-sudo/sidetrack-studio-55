@@ -29,9 +29,9 @@ export default function DuetStudio({ battle, cover, onRecordingComplete, onBack 
       if (timerRef.current) clearInterval(timerRef.current);
       if (waveAnimRef.current) cancelAnimationFrame(waveAnimRef.current);
     };
-  }, [cover?.id]);
+  }, [cover?.id, loadCoverAudio]);
 
-  const loadCoverAudio = async () => {
+  const loadCoverAudio = useCallback(async () => {
     if (!cover?.id || !battle?.id) return;
     try {
       const res = await axios.get(`${API}/battles/${battle.id}/cover/${cover.id}/audio`);
@@ -45,16 +45,13 @@ export default function DuetStudio({ battle, cover, onRecordingComplete, onBack 
         const audio = new Audio(url);
         coverAudioRef.current = audio;
         audio.oncanplaythrough = () => setCoverAudioReady(true);
-        audio.onended = () => {
-          setCoverPlaying(false);
-          if (isRecording) stopRecording();
-        };
+              audio.onended = () => { setCoverPlaying(false); stopRecording(); };
         audio.load();
       }
     } catch {
       toast.error("Failed to load cover audio");
     }
-  };
+  }, [cover?.id, battle?.id]);
 
   const stopAll = () => {
     if (streamRef.current) {
